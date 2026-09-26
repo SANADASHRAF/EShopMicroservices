@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/BuldingBlocks/">
+    <Project Path="BuldingBlocks/BuldingBlocks/BuldingBlocks.csproj" Id="961b7fa6-54e3-44ac-bdf2-1f49c31d4093" />
+  </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/Catalog/">
     <Project Path="Services/Catalog/Catalog.API/Catalog.API.csproj" Id="93941cc7-7db5-40d0-aafc-b8db533f7299" />
