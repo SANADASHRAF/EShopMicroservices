@@ -13,7 +13,7 @@ namespace Catalog.API.Products.CreateProduct
                 //mapester request to command
                 var command = request.Adapt<CreateProductCommand>();
                 var result = await sender.Send(command);
-                var response = request.Adapt<CreateProductResponse>();
+                var response = result.Adapt<CreateProductResponse>();
                 return Results.Created($"/products/{result.Id}", response);
             })
                 .WithName("CreateProduct")
