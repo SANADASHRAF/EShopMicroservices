@@ -14,7 +14,7 @@ namespace Catalog.API.Products.GetProduct
                 var response = result.Adapt<GetProductsResponse>();
                 return Results.Ok(response);
             })
-             .WithDisplayName("Get Products")
+             .WithDisplayName("GetProducts")
              .Produces<GetProductsResponse>(StatusCodes.Status200OK)
              .ProducesProblem(StatusCodes.Status400BadRequest)
              .WithSummary("Get all products from the catalog")
