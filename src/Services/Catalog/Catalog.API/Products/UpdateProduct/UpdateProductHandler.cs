@@ -4,7 +4,7 @@ using Marten;
 
 namespace Catalog.API.Products.UpdateProduct
 {
-    public record UpdateProductCommand(Guid ProductId, string Name, string Description, decimal Price, List<string>category) : ICommand<UpdateProductResult>;
+    public record UpdateProductCommand(Guid ProductId, string Name, string Description, decimal Price, List<string> Category) : ICommand<UpdateProductResult>;
     public record UpdateProductResult(bool IsSuccess);
     internal class UpdateProductHandler(IDocumentSession session, ILogger<UpdateProductHandler> logger)
         : ICommandHandler<UpdateProductCommand, UpdateProductResult>
@@ -22,7 +22,7 @@ namespace Catalog.API.Products.UpdateProduct
             product.Name = request.Name;
             product.Description = request.Description;
             product.Price = request.Price;
-            product.Category = request.category;
+            product.Category = request.Category;
             product.ImageUrl = product.ImageUrl;
 
             session.Update(product);

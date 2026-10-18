@@ -1,6 +1,6 @@
 ﻿namespace Catalog.API.Products.UpdateProduct
 {
-    public record UpdateProductRequest(Guid ProductId, string Name, string Description, decimal Price, List<string> category);
+    public record UpdateProductRequest(Guid ProductId, string Name, string Description, decimal Price, List<string> Category);
    public record UpdateProductresponse(bool IsSuccess);
     public class UpdateProductEndpoint : ICarterModule
     {
