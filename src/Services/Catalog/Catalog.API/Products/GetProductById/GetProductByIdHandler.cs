@@ -1,8 +1,4 @@
-﻿using BuldingBlocks.CQRS;
-using Catalog.API.Models;
-using Marten;
-using Catalog.API.Exceptions;
-
+﻿
 namespace Catalog.API.Products.GetProductById
 {
 

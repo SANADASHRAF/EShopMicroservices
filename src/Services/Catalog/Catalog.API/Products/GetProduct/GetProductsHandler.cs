@@ -1,7 +1,4 @@
-﻿using BuldingBlocks.CQRS;
-using Catalog.API.Models;
-using Marten;
-
+﻿
 namespace Catalog.API.Products.GetProduct
 {
     public record GetProductsQuery() : IQuery<GetProductsResult>;

@@ -1,6 +1,4 @@
-﻿using BuldingBlocks.CQRS;
-using Catalog.API.Models;
-using Marten;
+﻿
 
 namespace Catalog.API.Products.UpdateProduct
 {

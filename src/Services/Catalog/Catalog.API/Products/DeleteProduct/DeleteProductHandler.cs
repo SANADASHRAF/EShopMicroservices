@@ -1,9 +1,4 @@
-﻿using BuldingBlocks.CQRS;
-using Catalog.API.Exceptions;
-using Catalog.API.Models;
-using Marten;
-
-namespace Catalog.API.Products.DeleteProduct
+﻿namespace Catalog.API.Products.DeleteProduct
 {
     public record DeleteProductCommand(Guid id) : ICommand<DeleteProductResult>;
     public record DeleteProductResult(bool IsSuccess);
