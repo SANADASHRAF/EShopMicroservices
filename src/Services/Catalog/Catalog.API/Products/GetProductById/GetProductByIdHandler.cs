@@ -16,7 +16,7 @@ namespace Catalog.API.Products.GetProductById
             var prduct= await session.LoadAsync<Product>(query.ProductId, cancellationToken);
             if (prduct == null)
             {
-                throw new ProductNotFoundException();
+                throw new ProductNotFoundException(query.ProductId);
             }
             return new GetProductByIdResult(prduct);
         }

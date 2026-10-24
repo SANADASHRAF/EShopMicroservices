@@ -20,7 +20,7 @@
             if (product is null)
             {
                 logger.LogWarning("Product with id {ProductId} not found", request.id);
-                throw new ProductNotFoundException();
+                throw new ProductNotFoundException(request.id);
             }
             session.Delete(product);
            await session.SaveChangesAsync(cancellationToken);     

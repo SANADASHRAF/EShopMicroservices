@@ -15,16 +15,12 @@
         }
     }
 
-    internal class CreateProductCommandHandler(IDocumentSession session,IValidator<CreateProductCommand>validator) 
+    internal class CreateProductCommandHandler(IDocumentSession session) 
         : ICommandHandler<CreateProductCommand, CreateProductResult>
     {
         public async Task<CreateProductResult> Handle(CreateProductCommand Command, CancellationToken cancellationToken)
         {
-            var results= await validator.ValidateAsync(Command, cancellationToken);
-            var errors = results.Errors.Select(x => x.ErrorMessage).ToList();
-            if (errors.Any())         
-                throw new ValidationException(errors.FirstOrDefault());
-            
+          
             var product = new Product
             {
                 Id = Guid.NewGuid(),
