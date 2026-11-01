@@ -7,12 +7,11 @@ namespace Catalog.API.Products.GetProductById
 
 
     internal class GetProductByIdHandler
-        (IDocumentSession session, ILogger<GetProductByIdHandler> logger)
+        (IDocumentSession session)
         : IQueryHandler<GetProductByIdQuery, GetProductByIdResult>
     {
         public async Task<GetProductByIdResult> Handle(GetProductByIdQuery query, CancellationToken cancellationToken)
         {
-            logger.LogInformation("Handling GetProductByIdQuery for ProductId: {ProductId}", query.ProductId);
             var prduct= await session.LoadAsync<Product>(query.ProductId, cancellationToken);
             if (prduct == null)
             {

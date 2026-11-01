@@ -18,16 +18,14 @@ namespace Catalog.API.Products.UpdateProduct
                 .GreaterThan(0).WithMessage("Price must be greater than 0");
         }
     }
-    internal class UpdateProductHandler(IDocumentSession session, ILogger<UpdateProductHandler> logger)
+    internal class UpdateProductHandler(IDocumentSession session)
         : ICommandHandler<UpdateProductCommand, UpdateProductResult>
     {
         public async Task<UpdateProductResult> Handle(UpdateProductCommand request, CancellationToken cancellationToken)
         {
-            logger.LogInformation("Updating product with id {ProductId}", request.ProductId);
             var product = await session.LoadAsync<Product>(request.ProductId, cancellationToken);
             if (product is null)
             {
-                logger.LogWarning("Product with id {ProductId} not found", request.ProductId);
                 return new UpdateProductResult(false);
             }
 
