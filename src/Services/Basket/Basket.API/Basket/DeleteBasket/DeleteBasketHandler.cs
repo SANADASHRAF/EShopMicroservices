@@ -1,4 +1,5 @@
-﻿using BuldingBlocks.CQRS;
+﻿using Basket.API.Data;
+using BuldingBlocks.CQRS;
 using FluentValidation;
 
 namespace Basket.API.Basket.DeleteBasket;
@@ -14,11 +15,13 @@ public class DeleteBasketCommandValidator : AbstractValidator<DeleteBasketComman
     }
 }
 
-public class DeleteBasketCommandHandler
+public class DeleteBasketCommandHandler(IbasketRepository repository)
     : ICommandHandler<DeleteBasketCommand, DeleteBasketResult>
 {
     public async Task<DeleteBasketResult> Handle(DeleteBasketCommand command, CancellationToken cancellationToken)
     {
+        await repository.DeleteBasket(command.UserName, cancellationToken);
+
         return new DeleteBasketResult(true);
     }
 }
