@@ -3,6 +3,7 @@ using Basket.API.Models;
 using BuldingBlocks.Behavior;
 using BuldingBlocks.Exeptions.Handler;
 using Carter;
+using HealthChecks.UI.Client;
 using Marten;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
@@ -28,6 +29,7 @@ builder.Services.AddMarten(options =>
 builder.Services.AddScoped<IbasketRepository, BasketRepository>();
 builder.Services.Decorate<IbasketRepository, CacheBasketRepository>();
 
+//redis
 builder.Services.AddStackExchangeRedisCache(options =>
 {
     options.Configuration = builder.Configuration.GetConnectionString("Redis");
