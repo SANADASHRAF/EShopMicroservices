@@ -4,6 +4,7 @@ using BuldingBlocks.Behavior;
 using BuldingBlocks.Exeptions.Handler;
 using Carter;
 using Marten;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 var assemply=typeof(Program).Assembly;
 
@@ -31,8 +32,19 @@ builder.Services.AddStackExchangeRedisCache(options =>
 {
     options.Configuration = builder.Configuration.GetConnectionString("Redis");
 });
+// install 2 backages: AspNetCore.HealthChecks.Npgsql, AspNetCore.HealthChecks.Redis
+builder.Services.AddHealthChecks()
+    .AddNpgSql(builder.Configuration.GetConnectionString("DataBase")!)
+    .AddRedis(builder.Configuration.GetConnectionString("Redis")!);
+
 builder.Services.AddExceptionHandler<CustomExceptionHandler>();
 var app = builder.Build();
+//install packages: HealthChecks.UI.Client
+app.UseHealthChecks("/health",
+    new HealthCheckOptions
+    {
+        ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+    });
 
 app.MapCarter();
 app.UseExceptionHandler(options=>{});

@@ -40,7 +40,6 @@ app.MapCarter();
 app.UseExceptionHandler(options => { });
 
 //install packages: HealthChecks.UI.Client
-app.MapHealthChecks("/health",
-    new HealthCheckOptions{ResponseWriter=UIResponseWriter.WriteHealthCheckUIResponse});
+app.MapHealthChecks("/health",new HealthCheckOptions{ResponseWriter=UIResponseWriter.WriteHealthCheckUIResponse});
 
 app.Run();
