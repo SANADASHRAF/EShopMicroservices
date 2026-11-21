@@ -1,0 +1,51 @@
+﻿//الملف ده مكتوب باستخدام قواعد لغة Protocol Buffers بالإصدار proto3.
+syntax = "proto3";
+
+//لما يتولد كود C# من الملف ده، حط الأنواع الناتجة داخل namespace اسمها Discount.Grpc.
+option csharp_namespace = "Discount.Grpc";
+//اسم التعريفات داخل عقد Protobuf
+package discount;
+
+//الملف بيقول إن الخدمة بتوفر أربع عمليات
+// The discount service definition.
+//rpc Remote Procedure Call  تعريف عملية يمكن استدعاؤها عن بُعد 
+
+service DiscountProtoService {
+	// Discount CRUD Operations
+	rpc GetDiscount (GetDiscountRequest) returns (CouponModel);
+	rpc CreateDiscount (CreateDiscountRequest) returns (CouponModel);
+	rpc UpdateDiscount (UpdateDiscountRequest) returns (CouponModel);
+	rpc DeleteDiscount (DeleteDiscountRequest) returns (DeleteDiscountResponse);
+}
+
+// message تعريف عملية يمكن استدعاؤها عن بُعد  
+//-تعريف شكل بيانات ممكن تتنقل بين العميل والسيرفر.
+//قريبة جدًا من فكرة DTO في C#.
+
+message GetDiscountRequest {
+	//ده رقم ثابت لتعريف الحقل أثناء ترميز الرسالة ونقلها. مش قيمة 
+	string productName = 1;
+}
+
+message CouponModel {
+	int32 id = 1;
+	string productName = 2;
+	string description = 3;
+	int32 amount = 4;
+}
+
+message CreateDiscountRequest {
+	CouponModel coupon = 1;
+}
+
+message UpdateDiscountRequest {
+	CouponModel coupon = 1;
+}
+
+message DeleteDiscountRequest {
+	string productName = 1;
+}
+
+message DeleteDiscountResponse {
+	bool success = 1;
+}
