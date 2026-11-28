@@ -1,6 +1,7 @@
 ﻿using Basket.API.Data;
 using Basket.API.Models;
 using BuldingBlocks.CQRS;
+using Discount.Grpc;
 using FluentValidation;
 using JasperFx.Events.Daemon;
 
@@ -17,14 +18,25 @@ public class StoreBasketCommandValidator : AbstractValidator<StoreBasketCommand>
     }
 }
 
-public class StoreBasketCommandHandler (IbasketRepository repository)
+public class StoreBasketCommandHandler (IbasketRepository repository, DiscountProtoService.DiscountProtoServiceClient discountProto)
     : ICommandHandler<StoreBasketCommand, StoreBasketResult>
 {
     public async Task<StoreBasketResult> Handle(StoreBasketCommand request, CancellationToken cancellationToken)
     {
+        await DeductDiscount(request.Cart, cancellationToken);
 
         await repository.StoreBasket(request.Cart, cancellationToken);
 
         return new StoreBasketResult(request.Cart.UserName);
+    }
+
+    private async Task DeductDiscount(ShoppingCart cart, CancellationToken cancellationToken)
+    {
+        // Communicate with Discount.Grpc and calculate lastest prices of products into sc
+        foreach (var item in cart.Items)
+        {
+            var coupon = await discountProto.GetDiscountAsync(new GetDiscountRequest { ProductName = item.ProductName }, cancellationToken: cancellationToken);
+            item.Price -= coupon.Amount;
+        }
     }
 }
