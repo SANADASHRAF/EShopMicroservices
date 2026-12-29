@@ -1,4 +1,7 @@
-﻿namespace Ordering.Domain.ValueObjects;
+﻿using Ordering.Domain.Exceptions;
+
+namespace Ordering.Domain.ValueObjects;
+
 public record OrderItemId
 {
     public Guid Value { get; }
@@ -13,3 +16,4 @@ public record OrderItemId
 
         return new OrderItemId(value);
     }
+}

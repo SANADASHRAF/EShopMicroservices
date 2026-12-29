@@ -1,4 +1,6 @@
 ﻿
+using Ordering.Domain.Exceptions;
+
 namespace Ordering.Domain.ValueObjects;
 public record ProductId
 {
